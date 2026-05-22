@@ -1,7 +1,7 @@
 # Who Benefits from Urban Expansion?
 ### Resident Access, Travel Time, and Safety — Ethiopia Urban Expansion Initiative (UEI)
 
-> **Interactive visualization:** open `index.html` in any browser, or view via GitHub Pages once the repository is published.
+> **Interactive visualization:** open `index.html` in any browser
 
 ---
 
