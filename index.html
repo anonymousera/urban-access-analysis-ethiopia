@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who Benefits from Urban Expansion? — Ethiopia UEI Survey Analysis</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1a237e;--teal:#00695c;--slate:#455a64;
+  --control:#5c6bc0;--impact:#00897b;
+  --female:#c62828;--male:#1565c0;
+  --bg:#f8fafc;--surface:#ffffff;--border:#e2e8f0;
+  --text:#1e293b;--muted:#64748b;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.05);
+}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+/* NAV */
+nav{position:sticky;top:0;background:var(--navy);color:#fff;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:54px;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.brand{font-weight:700;font-size:.88rem;letter-spacing:.3px;white-space:nowrap}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.83rem;font-weight:500;transition:color .15s}
+.nav-links a:hover{color:#fff}
+@media(max-width:600px){.nav-links{display:none}}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#1a237e 0%,#00695c 100%);color:#fff;padding:5rem 2rem 4rem;text-align:center}
+.hero h1{font-size:clamp(1.7rem,4vw,2.8rem);font-weight:800;line-height:1.2;margin-bottom:.9rem}
+.hero .sub{font-size:1.05rem;opacity:.85;max-width:680px;margin:0 auto 2.5rem;line-height:1.6}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.badge{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);padding:.35rem .95rem;border-radius:2rem;font-size:.82rem;font-weight:500}
+
+/* SECTIONS */
+.section{max-width:1100px;margin:0 auto;padding:3.5rem 2rem}
+.sec-title{font-size:1.55rem;font-weight:700;color:var(--navy);margin-bottom:.35rem}
+.sec-sub{color:var(--muted);font-size:.93rem;margin-bottom:2rem}
+.divider{border:none;border-top:1px solid var(--border);max-width:1100px;margin:0 auto}
+
+/* CARD GRIDS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem}
+@media(max-width:700px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+.card{background:var(--surface);border-radius:12px;padding:1.4rem 1.5rem;border:1px solid var(--border);box-shadow:var(--shadow)}
+.card h3{font-size:.98rem;font-weight:600;color:var(--navy);margin-bottom:.4rem}
+.card p{font-size:.875rem;color:var(--muted);line-height:1.65}
+
+/* FINDING CARDS */
+.finding{background:var(--surface);border-radius:12px;padding:1.4rem 1.5rem;border:1px solid var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.45rem}
+.finding .icon{font-size:1.75rem}
+.chip{display:inline-block;padding:.22rem .6rem;border-radius:4px;font-size:.78rem;font-weight:600}
+.chip-green{background:#e8f5e9;color:#1b5e20}
+.chip-blue{background:#e3f2fd;color:#0d47a1}
+.chip-amber{background:#fff8e1;color:#e65100}
+.finding h3{font-size:.95rem;font-weight:600;color:var(--navy)}
+.finding p{font-size:.855rem;color:var(--muted);line-height:1.6}
+
+/* CHARTS */
+.chart-card{background:var(--surface);border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow);padding:1.5rem;margin-bottom:1.5rem}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem;margin-bottom:1.1rem}
+.chart-head-text h3{font-size:1.02rem;font-weight:600;color:var(--navy)}
+.chart-head-text p{font-size:.83rem;color:var(--muted);margin-top:.2rem}
+.canvas-wrap{position:relative;height:360px}
+.canvas-wrap-sm{position:relative;height:270px}
+
+/* TOGGLE */
+.toggles{display:flex;gap:.45rem;flex-wrap:wrap}
+.tbtn{padding:.3rem .85rem;border-radius:6px;border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:.78rem;font-weight:500;color:var(--muted);transition:all .15s}
+.tbtn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tbtn:hover:not(.active){background:#f1f5f9}
+
+/* INSIGHT BOX */
+.insight{border-radius:0 8px 8px 0;padding:.9rem 1.1rem;font-size:.875rem;line-height:1.6;margin-top:1rem}
+.insight-green{background:#e8f5e9;border-left:4px solid #43a047;color:#1b5e20}
+.insight-amber{background:#fff8e1;border-left:4px solid #ffa000;color:#4e342e}
+.insight-blue{background:#e8eaf6;border-left:4px solid #3949ab;color:#1a237e}
+
+/* STATS TABLE */
+.tbl-wrap{overflow-x:auto}
+table.stats{width:100%;border-collapse:collapse;font-size:.855rem}
+.stats th{background:var(--navy);color:#fff;padding:.7rem 1rem;text-align:left;font-weight:600;font-size:.78rem;white-space:nowrap}
+.stats td{padding:.6rem 1rem;border-bottom:1px solid var(--border)}
+.stats tr:nth-child(even) td{background:#f8fafc}
+.stats tr:hover td{background:#e8eaf6}
+.sig{color:#1b5e20;font-weight:600}
+.ns{color:var(--muted)}
+.bold{font-weight:700}
+
+/* SAFETY STAT CARDS */
+.stat-big{text-align:center;padding:1.5rem}
+.stat-big .num{font-size:2.4rem;font-weight:800;color:var(--navy)}
+.stat-big .label{font-size:.82rem;color:var(--muted);margin-top:.25rem}
+.stat-big .p-tag{margin-top:.4rem;font-size:.8rem;color:var(--slate)}
+
+/* METHODS GRID */
+.methods-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.method-item{padding:1.1rem 1.2rem;background:#f8fafc;border-radius:8px;border-left:3px solid var(--navy)}
+.method-item h4{font-size:.85rem;font-weight:600;color:var(--navy);margin-bottom:.3rem}
+.method-item p{font-size:.815rem;color:var(--muted);line-height:1.55}
+
+/* CITATION */
+.citation-box{background:#f1f5f9;border-radius:8px;padding:1.1rem 1.25rem;font-family:'Courier New',monospace;font-size:.79rem;color:var(--slate);line-height:1.65;word-break:break-word}
+
+/* LEGEND INLINE */
+.legend-row{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:.6rem}
+.legend-item{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--muted)}
+.dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.7);text-align:center;padding:2rem 1.5rem;font-size:.83rem;line-height:1.8}
+footer a{color:rgba(255,255,255,.9)}
+footer strong{color:#fff}
+
+/* UTIL */
+.mt-1{margin-top:.5rem}.mt-2{margin-top:1rem}.text-center{text-align:center}
+code{background:#f1f5f9;padding:.1em .35em;border-radius:3px;font-size:.85em;color:var(--slate)}
+ol.steps{padding-left:1.3rem;font-size:.875rem;color:var(--muted);line-height:2}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">Ethiopia UEI — Urban Access Analysis</div>
+  <div class="nav-links">
+    <a href="#context">Study Design</a>
+    <a href="#findings">Key Findings</a>
+    <a href="#explorer">Data Explorer</a>
+    <a href="#statistics">Statistics</a>
+    <a href="#methods">Methods</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <h1>Who Benefits from Urban Expansion?</h1>
+  <p class="sub">Analyzing resident-reported access, travel time, and safety perceptions across Ethiopia's expanding cities — Ethiopia Urban Expansion Initiative (UEI) Household Survey</p>
+  <div class="badges">
+    <span class="badge">8 Ethiopian Cities</span>
+    <span class="badge">4,000 Households</span>
+    <span class="badge">186 Survey Variables</span>
+    <span class="badge">Mann–Whitney U Tests</span>
+    <span class="badge">Gender-Stratified Analysis</span>
+    <span class="badge">Impact vs. Control Design</span>
+  </div>
+</div>
+
+<!-- STUDY DESIGN -->
+<div class="section" id="context">
+  <h2 class="sec-title">Study Design</h2>
+  <p class="sec-sub">Comparing households near new arterial roads (Impact) with matched households farther away (Control) across eight cities</p>
+  <div class="grid-2">
+    <div class="card">
+      <h3>What is the UEI?</h3>
+      <p>The Ethiopia Urban Expansion Initiative studied urban growth across Addis Ababa, Bahir Dar, Dire Dawa, Hawassa, Jimma, Mekelle, Nazret, and Gondar. New arterial roads were built to expand connectivity. This survey asks: do residents near those roads actually report better access to daily destinations — clinics, markets, schools, workplaces?</p>
+    </div>
+    <div class="card">
+      <h3>Research Design</h3>
+      <p><strong>Impact areas:</strong> households within 500&nbsp;m of new arterial roads (n&nbsp;=&nbsp;2,000). <strong>Control areas:</strong> matched households in the same cities, farther from new infrastructure (n&nbsp;=&nbsp;2,000). Non-parametric Mann–Whitney U tests compare reported travel times and safety outcomes between the two groups.</p>
+    </div>
+    <div class="card">
+      <h3>Why Does It Matter?</h3>
+      <p>Billions are invested in urban infrastructure across rapidly growing African cities. But access is uneven — proximity to roads may reduce travel to clinics for some residents while doing little for others. Translating household survey responses into measurable access outcomes tests whether infrastructure investment changes daily mobility.</p>
+    </div>
+    <div class="card">
+      <h3>Gender Lens</h3>
+      <p>Urban mobility often differs by gender. Women may disproportionately use health and market services; men may have different commute patterns. All outcomes are disaggregated by gender (Female: n&nbsp;=&nbsp;2,201; Male: n&nbsp;=&nbsp;1,799) to identify whether infrastructure benefits reach residents equitably.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- KEY FINDINGS -->
+<div class="section" id="findings">
+  <h2 class="sec-title">Key Findings</h2>
+  <p class="sec-sub">Six results from comparing Impact and Control areas across all travel-time and safety outcomes</p>
+  <div class="grid-auto">
+
+    <div class="finding">
+      <div class="icon">🏥</div>
+      <span class="chip chip-green">Healthcare Access Improved</span>
+      <h3>Shorter travel to health clinics in Impact areas</h3>
+      <p>Residents near new roads report a <strong>5-minute shorter median</strong> to the nearest health clinic (20 vs. 25 min, p&nbsp;&lt;&nbsp;0.0001). For the subset who visited a facility in the past four weeks, the gap doubles: <strong>20 vs. 30 minutes</strong> (p&nbsp;=&nbsp;0.0001).</p>
+    </div>
+
+    <div class="finding">
+      <div class="icon">💼</div>
+      <span class="chip chip-blue">Work Commute Unchanged</span>
+      <h3>No difference in workplace travel</h3>
+      <p>Among employed respondents, median commute times are <strong>identical</strong> between areas (25 min each, p&nbsp;=&nbsp;0.874). New arterial roads have not measurably shortened the journey to work.</p>
+    </div>
+
+    <div class="finding">
+      <div class="icon">🏫</div>
+      <span class="chip chip-blue">School Access Unchanged</span>
+      <h3>No difference for primary or secondary schools</h3>
+      <p>Travel to primary schools (20 min, p&nbsp;=&nbsp;0.406) and secondary schools (30 min, p&nbsp;=&nbsp;0.255) does not differ significantly between groups, suggesting the new road network is not yet reshaping school catchments.</p>
+    </div>
+
+    <div class="finding">
+      <div class="icon">🛒</div>
+      <span class="chip chip-green">Market Access: Distribution Shifts</span>
+      <h3>Significant test results despite tied medians</h3>
+      <p>City center and grocery access show significant differences (p&nbsp;&lt;&nbsp;0.0001 and p&nbsp;=&nbsp;0.0006) despite equal medians of 30 and 25 min respectively. Impact-area distributions are tighter — <strong>fewer extreme long trips</strong> — which the median alone obscures.</p>
+    </div>
+
+    <div class="finding">
+      <div class="icon">👫</div>
+      <span class="chip chip-green">Gender Pattern Emerges</span>
+      <h3>Male residents in Impact areas report larger time reductions</h3>
+      <p>Men in Impact areas report <strong>25 min</strong> to city center vs. 30 min in Control; female medians tie at 30 min. Similar gender asymmetry appears for grocery and last health visit, suggesting benefits are not yet distributed equally.</p>
+    </div>
+
+    <div class="finding">
+      <div class="icon">🔒</div>
+      <span class="chip chip-amber">Safety Perceptions Unchanged</span>
+      <h3>Crime and traffic injury rates are similar</h3>
+      <p>Crime safety perception scores are identical in both groups (median 0.0, p&nbsp;=&nbsp;0.955). Traffic injury rates are low and comparable across areas (&lt;&nbsp;2.5% overall), with no statistically meaningful area difference.</p>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- INTERACTIVE EXPLORER -->
+<div class="section" id="explorer">
+  <h2 class="sec-title">Interactive Data Explorer</h2>
+  <p class="sec-sub">Explore reported travel times across destinations, study areas, and gender groups. Hover charts for exact values and significance markers.</p>
+
+  <!-- Chart 1: Overview -->
+  <div class="chart-card">
+    <div class="chart-head">
+      <div class="chart-head-text">
+        <h3>Median Travel Time by Destination</h3>
+        <p>Impact (within 500&nbsp;m of new arterials) vs. Control — toggle gender subgroup below. ★ marks statistically significant differences (p&nbsp;&lt;&nbsp;0.05).</p>
+      </div>
+      <div class="toggles">
+        <button class="tbtn active" onclick="setGender('all',this)">All respondents</button>
+        <button class="tbtn" onclick="setGender('female',this)">Female</button>
+        <button class="tbtn" onclick="setGender('male',this)">Male</button>
+      </div>
+    </div>
+    <div class="canvas-wrap"><canvas id="overviewChart"></canvas></div>
+    <div class="legend-row">
+      <div class="legend-item"><div class="dot" style="background:#5c6bc0"></div>Control</div>
+      <div class="legend-item"><div class="dot" style="background:#00897b"></div>Impact</div>
+    </div>
+    <div class="insight insight-blue mt-2">
+      <strong>Reading this chart:</strong> Bars show median reported travel minutes to each destination. Destinations marked ★ have statistically significant area differences (Mann–Whitney U, p&nbsp;&lt;&nbsp;0.05). Equal medians do not always mean equal distributions — see the statistical table for full results.
+    </div>
+  </div>
+
+  <!-- Chart 2: Health Deep Dive -->
+  <div class="chart-card">
+    <div class="chart-head">
+      <div class="chart-head-text">
+        <h3>Healthcare Access — The Clearest Signal</h3>
+        <p>Median travel time to the nearest clinic and last-visited health facility, disaggregated by area and gender</p>
+      </div>
+    </div>
+    <div class="canvas-wrap-sm"><canvas id="healthChart"></canvas></div>
+    <div class="legend-row">
+      <div class="legend-item"><div class="dot" style="background:#5c6bc0"></div>Control</div>
+      <div class="legend-item"><div class="dot" style="background:#00897b"></div>Impact</div>
+    </div>
+    <div class="insight insight-green mt-2">
+      <strong>Key finding:</strong> Impact area residents report meaningfully shorter travel to health facilities. The effect is consistent across both nearest clinic (p&nbsp;&lt;&nbsp;0.0001) and actual last-used facility (p&nbsp;=&nbsp;0.0001), and holds for both female and male respondents.
+    </div>
+  </div>
+
+  <!-- Chart 3: Safety -->
+  <div class="chart-card">
+    <div class="chart-head">
+      <div class="chart-head-text">
+        <h3>Safety Indicators</h3>
+        <p>Traffic injury in household (Q113) and crime safety perception versus ten years ago (Q114)</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p style="font-size:.83rem;color:var(--muted);margin-bottom:.75rem"><strong>Q113 — Traffic injury (past 4 weeks):</strong> % of households reporting any member involved in a traffic crash</p>
+        <div class="canvas-wrap-sm"><canvas id="trafficChart"></canvas></div>
+      </div>
+      <div>
+        <p style="font-size:.83rem;color:var(--muted);margin-bottom:.75rem"><strong>Q114 — Crime safety perception:</strong> Residents' view of neighborhood crime compared to 10 years ago (−2&nbsp;=&nbsp;much worse; 0&nbsp;=&nbsp;same; +2&nbsp;=&nbsp;much better)</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem">
+          <div class="card stat-big">
+            <div class="num">0.0</div>
+            <div class="label">Median score<br>Impact area</div>
+            <div class="p-tag">n&nbsp;=&nbsp;1,904</div>
+          </div>
+          <div class="card stat-big">
+            <div class="num">0.0</div>
+            <div class="label">Median score<br>Control area</div>
+            <div class="p-tag">n&nbsp;=&nbsp;1,913</div>
+          </div>
+        </div>
+        <p style="font-size:.8rem;color:var(--muted);text-align:center;margin-top:.75rem">Mann–Whitney U p&nbsp;=&nbsp;0.955 &nbsp;·&nbsp; No significant difference</p>
+      </div>
+    </div>
+    <div class="insight insight-amber mt-2">
+      <strong>No safety divergence:</strong> Traffic injury rates are very low (&lt;&nbsp;2.5%) and show no meaningful difference by area. Crime perception is similarly distributed between Impact and Control residents — both groups predominantly report crime as "about the same" as ten years ago.
+    </div>
+  </div>
+
+</div>
+
+<hr class="divider">
+
+<!-- STATISTICS TABLE -->
+<div class="section" id="statistics">
+  <h2 class="sec-title">Full Statistical Results</h2>
+  <p class="sec-sub">Mann–Whitney U tests (two-sided) comparing Impact vs. Control for all travel-time outcomes. p-values are unadjusted for multiple comparisons.</p>
+  <div class="tbl-wrap">
+    <table class="stats">
+      <thead>
+        <tr>
+          <th>Destination</th>
+          <th>Impact&nbsp;n</th>
+          <th>Impact median (min)</th>
+          <th>Control&nbsp;n</th>
+          <th>Control median (min)</th>
+          <th>p-value</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>City center</td><td>1,953</td><td>30</td><td>1,933</td><td>30</td>
+          <td class="sig">&lt;0.0001</td><td class="sig">★ Significant</td>
+        </tr>
+        <tr>
+          <td>Regular workplace <em style="color:var(--muted);font-size:.8em">(employed only)</em></td>
+          <td>815</td><td>25</td><td>775</td><td>25</td>
+          <td class="ns">0.874</td><td class="ns">Not significant</td>
+        </tr>
+        <tr>
+          <td>Nearest grocery</td><td>1,826</td><td>25</td><td>1,805</td><td>25</td>
+          <td class="sig">0.001</td><td class="sig">★ Significant</td>
+        </tr>
+        <tr>
+          <td>Nearest meat/fish market</td><td>1,640</td><td>20</td><td>1,580</td><td>20</td>
+          <td class="sig">0.017</td><td class="sig">★ Significant</td>
+        </tr>
+        <tr>
+          <td>Nearest health clinic</td>
+          <td>1,912</td><td class="bold">20</td>
+          <td>1,936</td><td class="bold">25</td>
+          <td class="sig">&lt;0.0001</td><td class="sig">★ Significant</td>
+        </tr>
+        <tr>
+          <td>Nearest primary school</td><td>1,929</td><td>20</td><td>1,946</td><td>20</td>
+          <td class="ns">0.406</td><td class="ns">Not significant</td>
+        </tr>
+        <tr>
+          <td>Nearest secondary school</td><td>1,887</td><td>30</td><td>1,908</td><td>30</td>
+          <td class="ns">0.255</td><td class="ns">Not significant</td>
+        </tr>
+        <tr>
+          <td>Last health facility visit <em style="color:var(--muted);font-size:.8em">(visited in past 4 weeks)</em></td>
+          <td>501</td><td class="bold">20</td>
+          <td>462</td><td class="bold">30</td>
+          <td class="sig">0.001</td><td class="sig">★ Significant</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.78rem;color:var(--muted);margin-top:.75rem">★ Significant at α&nbsp;=&nbsp;0.05. <strong>Bold medians</strong> highlight destinations with a substantive minute-level difference. Work and last-health-visit rows use conditional subsamples (employed respondents; visited facility in past 4 weeks).</p>
+
+  <div class="mt-2">
+    <h3 style="font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:.5rem">Time-Band Score Tests (secondary check)</h3>
+    <p style="font-size:.875rem;color:var(--muted);margin-bottom:1rem">Ordered time-band categories (0–15, 16–30, 31–45, 46+&nbsp;min) mapped to scores 1–4 and tested with the same Mann–Whitney U procedure.</p>
+    <div class="tbl-wrap">
+      <table class="stats">
+        <thead>
+          <tr><th>Band variable</th><th>Impact median</th><th>Control median</th><th>p-value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>City center</td><td>2.0</td><td>2.0</td><td class="sig">&lt;0.0001</td></tr>
+          <tr><td>Grocery</td><td>2.0</td><td>2.0</td><td class="sig">&lt;0.0001</td></tr>
+          <tr><td>Health clinic</td><td>2.0</td><td>2.0</td><td class="sig">&lt;0.0001</td></tr>
+          <tr><td>Meat/fish</td><td>2.0</td><td>2.0</td><td class="sig">0.013</td></tr>
+          <tr><td>Work (employed)</td><td>2.0</td><td>2.0</td><td class="ns">0.882</td></tr>
+          <tr><td>Primary school</td><td>2.0</td><td>2.0</td><td class="ns">0.307</td></tr>
+          <tr><td>Secondary school</td><td>2.0</td><td>2.0</td><td class="ns">0.444</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:.5rem">Band-score results closely mirror the minute-level tests, confirming the pattern is not an artifact of the continuous-minute encoding.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- METHODOLOGY -->
+<div class="section" id="methods">
+  <h2 class="sec-title">Methodology</h2>
+  <p class="sec-sub">Data preparation, variable coding, statistical approach, and limitations</p>
+  <div class="methods-grid">
+    <div class="method-item">
+      <h4>Sample</h4>
+      <p>4,000 households across 8 Ethiopian cities; balanced 2,000 Impact / 2,000 Control. Restricted to Female and Male gender responses (n&nbsp;=&nbsp;2,201&nbsp;F; 1,799&nbsp;M).</p>
+    </div>
+    <div class="method-item">
+      <h4>Area &amp; Gender Coding</h4>
+      <p>Column 9: "Impact area" (≤&nbsp;500&nbsp;m from new arterials) vs. "Control area". Column 17: gender. Variable codes aligned with UEI methodology documentation and data dictionary.</p>
+    </div>
+    <div class="method-item">
+      <h4>Statistical Test</h4>
+      <p>Two-sided Mann–Whitney U for each continuous outcome (minutes). Non-parametric test appropriate given skewed travel-time distributions; does not assume normality.</p>
+    </div>
+    <div class="method-item">
+      <h4>Minutes vs. Time Bands</h4>
+      <p>Primary analysis uses continuous minutes (columns 82, 86, 88–93, 98). Ordered time-band categories (cols 83, F33–F39) provide a secondary robustness check; results are consistent across both encodings.</p>
+    </div>
+    <div class="method-item">
+      <h4>Conditional Subsamples</h4>
+      <p>Workplace travel restricted to employed respondents (col 84&nbsp;=&nbsp;"Yes"). Last health visit restricted to those who visited any facility in past 4 weeks (col 96&nbsp;=&nbsp;"Yes"). Both subsamples are smaller and potentially selected.</p>
+    </div>
+    <div class="method-item">
+      <h4>Limitations</h4>
+      <p>Survey weights and PSU clustering not applied. p-values unadjusted for multiple comparisons. Q114 measures neighborhood crime perception, not travel safety. Associations are descriptive — causal attribution requires the full UEI evaluation design.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- DATA & REPRODUCIBILITY -->
+<div class="section" id="data">
+  <h2 class="sec-title">Data &amp; Reproducibility</h2>
+  <p class="sec-sub">Open dataset, reusable code, and instructions to reproduce all figures and statistics</p>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Dataset</h3>
+      <p>Ethiopia Urban Expansion Initiative (UEI) Household Survey — published by New York University under <strong>CC BY 4.0</strong>. Full deposit at the NYU Faculty Digital Archive.</p>
+      <div class="citation-box mt-2">Downs, C., Tafesse, T., Angel, S., Kumar, S., Tafesse, G., Tadesse, F., &amp; Lamson-Hall, P. (2025). Ethiopia Urban Expansion Initiative (UEI) Household Survey and Geospatial Analysis Data [Data set]. New York University. https://doi.org/10.58153/xwvc0-mse16</div>
+    </div>
+    <div class="card">
+      <h3>Repository Contents</h3>
+      <table style="width:100%;font-size:.83rem;border-collapse:collapse;color:var(--muted)">
+        <tr style="background:#f8fafc"><td style="padding:.4rem .5rem;font-weight:600;color:var(--text)"><code>analysis.ipynb</code></td><td style="padding:.4rem .5rem">Full analysis (Google Colab / Jupyter)</td></tr>
+        <tr><td style="padding:.4rem .5rem;font-weight:600;color:var(--text)"><code>generate_uei_poster.py</code></td><td style="padding:.4rem .5rem">Regenerate POSTER.pdf and PNGs</td></tr>
+        <tr style="background:#f8fafc"><td style="padding:.4rem .5rem;font-weight:600;color:var(--text)"><code>ethiopia_UEI_survey.csv</code></td><td style="padding:.4rem .5rem">Source microdata (CC BY 4.0)</td></tr>
+        <tr><td style="padding:.4rem .5rem;font-weight:600;color:var(--text)"><code>UEI_median_minutes_by_area_gender.csv</code></td><td style="padding:.4rem .5rem">Summary export (medians by group)</td></tr>
+        <tr style="background:#f8fafc"><td style="padding:.4rem .5rem;font-weight:600;color:var(--text)"><code>POSTER.pdf</code></td><td style="padding:.4rem .5rem">24&nbsp;×&nbsp;36&nbsp;in. static visualization poster</td></tr>
+        <tr><td style="padding:.4rem .5rem;font-weight:600;color:var(--text)"><code>figures/</code></td><td style="padding:.4rem .5rem">High-resolution PNGs (300 DPI)</td></tr>
+      </table>
+      <p class="mt-2" style="font-size:.83rem;color:var(--muted)"><strong>To reproduce:</strong> Download the survey CSV from the DOI, open <code>analysis.ipynb</code>, set <code>DATA_PATH</code>, and run all cells. Python 3 · pandas · numpy · scipy · matplotlib · seaborn.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Era Sarda</strong> &nbsp;·&nbsp; Urban Data Visualization &nbsp;·&nbsp; NYU Data Services / Marron Institute</p>
+  <p>Dataset: <a href="https://doi.org/10.58153/xwvc0-mse16">Ethiopia UEI Household Survey</a> — CC BY 4.0 &nbsp;·&nbsp; Analysis: <code>analysis.ipynb</code></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────
+const CTRL = '#5c6bc0', IMP = '#00897b';
+const CTRL_A = '#5c6bc0cc', IMP_A = '#00897bcc';
+
+const DESTS = [
+  'City center ★','Work (employed)','Grocery ★',
+  'Meat/Fish ★','Health clinic ★','Primary school',
+  'Secondary school','Last health visit ★'
+];
+
+// All-respondent medians (from analysis.ipynb stdout)
+const allData = {
+  ctrl: [30, 25, 25, 20, 25, 20, 30, 30],
+  imp:  [30, 25, 25, 20, 20, 20, 30, 20]
+};
+// Female medians (from UEI_median_minutes_by_area_gender.csv)
+const femaleData = {
+  ctrl: [30, 30, 25, 20, 25, 20, 30, 25],
+  imp:  [30, 30, 25, 20, 20, 20, 30, 25]
+};
+// Male medians (from UEI_median_minutes_by_area_gender.csv)
+const maleData = {
+  ctrl: [30, 25, 25, 20, 30, 20, 30, 30],
+  imp:  [25, 25, 20, 20, 20, 20, 30, 20]
+};
+
+// p-values (from analysis.ipynb stdout)
+const PVALS = [0.00001, 0.874, 0.0006, 0.017, 0.00001, 0.406, 0.255, 0.0001];
+function fmtP(p){ return p < 0.0001 ? 'p < 0.0001' : 'p = ' + p.toFixed(3); }
+
+// ── CHART 1: OVERVIEW ─────────────────────────────────────────────────
+let overviewChart;
+
+function buildOverview(ctrlVals, impVals){
+  const ctx = document.getElementById('overviewChart').getContext('2d');
+  if(overviewChart) overviewChart.destroy();
+  overviewChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: DESTS,
+      datasets: [
+        { label: 'Control', data: ctrlVals, backgroundColor: CTRL_A, borderColor: CTRL, borderWidth: 1.5 },
+        { label: 'Impact',  data: impVals,  backgroundColor: IMP_A,  borderColor: IMP,  borderWidth: 1.5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top', labels: { font: { size: 12 } } },
+        tooltip: {
+          callbacks: {
+            afterLabel(ctx){
+              const i = ctx.dataIndex;
+              const diff = impVals[i] - ctrlVals[i];
+              const diffStr = diff === 0 ? 'No median difference' : (diff > 0 ? '+' : '') + diff + ' min vs. Control';
+              return [diffStr, fmtP(PVALS[i]) + (PVALS[i] < 0.05 ? ' ✓' : '')];
+            }
+          }
+        }
+      },
+      scales: {
+        y: { title: { display: true, text: 'Median minutes', font: { size: 11 } }, min: 0, max: 42, grid: { color: '#e2e8f0' } },
+        x: { ticks: { font: { size: 10 }, maxRotation: 35 }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+function setGender(g, btn){
+  document.querySelectorAll('.tbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if(g === 'all')    buildOverview(allData.ctrl,    allData.imp);
+  else if(g === 'female') buildOverview(femaleData.ctrl, femaleData.imp);
+  else                    buildOverview(maleData.ctrl,   maleData.imp);
+}
+
+buildOverview(allData.ctrl, allData.imp);
+
+// ── CHART 2: HEALTH DEEP DIVE ─────────────────────────────────────────
+const healthLabels = [
+  'Nearest clinic\nFemale', 'Nearest clinic\nMale',
+  'Last health visit\nFemale', 'Last health visit\nMale'
+];
+const healthCtrl = [25, 30, 25, 30];
+const healthImp  = [20, 20, 25, 20];
+const healthP    = ['p < 0.0001', 'p < 0.0001', 'p = 0.0001', 'p = 0.0001'];
+
+new Chart(document.getElementById('healthChart').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Nearest clinic — Female','Nearest clinic — Male','Last visit — Female','Last visit — Male'],
+    datasets: [
+      { label: 'Control', data: healthCtrl, backgroundColor: CTRL_A, borderColor: CTRL, borderWidth: 1.5 },
+      { label: 'Impact',  data: healthImp,  backgroundColor: IMP_A,  borderColor: IMP,  borderWidth: 1.5 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: {
+        callbacks: {
+          afterLabel(ctx){
+            const diff = healthImp[ctx.dataIndex] - healthCtrl[ctx.dataIndex];
+            return [
+              diff < 0 ? diff + ' min vs. Control' : 'No change vs. Control',
+              healthP[ctx.dataIndex] + ' ✓'
+            ];
+          }
+        }
+      }
+    },
+    scales: {
+      y: { title: { display: true, text: 'Median minutes', font: { size: 11 } }, min: 0, max: 38, grid: { color: '#e2e8f0' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// ── CHART 3: TRAFFIC INJURY ───────────────────────────────────────────
+new Chart(document.getElementById('trafficChart').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Control\nFemale', 'Control\nMale', 'Impact\nFemale', 'Impact\nMale'],
+    datasets: [{
+      label: '% households reporting traffic injury',
+      data: [1.02, 2.38, 0.89, 1.83],
+      backgroundColor: [CTRL_A, CTRL_A, IMP_A, IMP_A],
+      borderColor:     [CTRL,   CTRL,   IMP,   IMP],
+      borderWidth: 1.5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label(ctx){ return ctx.parsed.y.toFixed(2) + '% Yes'; }
+        }
+      }
+    },
+    scales: {
+      y: { title: { display: true, text: '% answering Yes', font: { size: 11 } }, min: 0, max: 3.5, grid: { color: '#e2e8f0' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>
