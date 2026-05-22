@@ -1,5 +1,3 @@
-**Name:** Era Sarda &nbsp;·&nbsp; **Email:** es6790@nyu.edu
-
 # Who Benefits from Urban Expansion?
 ### Resident Access, Travel Time, and Safety — Ethiopia Urban Expansion Initiative (UEI)
 
