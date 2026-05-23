@@ -435,7 +435,7 @@ ol.steps{padding-left:1.3rem;font-size:.875rem;color:var(--muted);line-height:2}
 <!-- DATA & REPRODUCIBILITY -->
 <div class="section" id="data">
   <h2 class="sec-title">Data &amp; Reproducibility</h2>
-  <p class="sec-sub">Open dataset, reusable code, and instructions to reproduce all figures and statistics</p>
+  <!-- <p class="sec-sub">Open dataset, reusable code, and instructions to reproduce all figures and statistics</p> -->
   <div class="grid-2">
     <div class="card">
       <h3>Dataset</h3>
@@ -505,7 +505,7 @@ function buildOverview(ctrlVals, impVals){
     type: 'bar',
     data: {
       labels: DESTS,
-      datasets: [
+      sets: [
         { label: 'Control', data: ctrlVals, backgroundColor: CTRL_A, borderColor: CTRL, borderWidth: 1.5 },
         { label: 'Impact',  data: impVals,  backgroundColor: IMP_A,  borderColor: IMP,  borderWidth: 1.5 }
       ]
